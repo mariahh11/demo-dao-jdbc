@@ -1,5 +1,7 @@
 package application;
 
+import java.util.List;
+
 import model.dao.DaoFactory;
 import model.dao.DepartmentDao;
 import model.entities.Department;
@@ -15,11 +17,24 @@ public class Program2 {
 		departmentDao.insert(newDepartment);
 		System.out.println("Inserted! New id = " + newDepartment.getId());
 		
+	
 		System.out.println("\n==== TEST 2: department update ====");
 		newDepartment = departmentDao.findById(1);
 		newDepartment.setName("Customer Sucess");
 		departmentDao.update(newDepartment);
 		System.out.println("Update completed");
+		
+		System.out.println("\n==== TEST 3: seller findById ====");
+		Department dep = departmentDao.findById(3);
+		
+		System.out.println(dep);
+		
+		System.out.println("\n==== TEST 4: department findAll ====");
+		List<Department> list = departmentDao.findAll();
+		
+		for (Department obj : list) {
+			System.out.println(obj);
+		}
 	}
 
 }
