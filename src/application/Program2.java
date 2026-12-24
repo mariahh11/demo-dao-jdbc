@@ -1,6 +1,7 @@
 package application;
 
 import java.util.List;
+import java.util.Scanner;
 
 import model.dao.DaoFactory;
 import model.dao.DepartmentDao;
@@ -9,6 +10,8 @@ import model.entities.Department;
 public class Program2 {
 
 	public static void main(String[] args) {
+		
+		Scanner scan = new Scanner(System.in);
 		
 		DepartmentDao departmentDao = DaoFactory.createDepartmentDao();
 		
@@ -24,7 +27,7 @@ public class Program2 {
 		departmentDao.update(newDepartment);
 		System.out.println("Update completed");
 		
-		System.out.println("\n==== TEST 3: seller findById ====");
+		System.out.println("\n==== TEST 3: deparment findById ====");
 		Department dep = departmentDao.findById(3);
 		
 		System.out.println(dep);
@@ -35,6 +38,14 @@ public class Program2 {
 		for (Department obj : list) {
 			System.out.println(obj);
 		}
+		
+		System.out.println("\n==== TEST 5: department delete ====");
+		System.out.println("Enter id for delete test: ");
+		int id = scan.nextInt();
+		departmentDao.deleteById(id);
+		System.out.println("Delete completed");
+		
+		scan.close();
 	}
 
 }
